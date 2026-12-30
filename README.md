@@ -17,19 +17,19 @@ For more details on neighborhood selection and the derivation of the edge weight
 
 ## How well does it follow the S?
 
-The two curves of the S run close together, so a shortcut can cut off an entire bend. The red lines show how three weighting methods connected the same 12 anchors under strong Poisson noise. The alternatives use [Bian and Jiang’s t-test](https://doi.org/10.1007/978-3-319-54427-4_41) and [Grady’s intensity-based weighting](https://doi.org/10.1109/TPAMI.2006.233).
+The two curves of the S run close together, so a shortcut can cut off an entire bend. All three examples use Livewire with the same 12 anchors under **strong Poisson noise**. The red contours show how the result changes when the edge weights come from Drees et al., [Bian and Jiang’s t-test](https://doi.org/10.1007/978-3-319-54427-4_41) or [Grady’s intensity-based weighting](https://doi.org/10.1109/TPAMI.2006.233).
 
-| Reference and anchors | Livewire + Poisson | Livewire + t-test | Livewire + Grady |
+| Reference and anchors | Drees et al. | Bian & Jiang | Grady |
 | :---: | :---: | :---: | :---: |
-| ![Reference S with 12 anchors](results/2022/anchors-12.png) | ![Poisson weights preserve both bends](results/2022/poisson-points-12-drees.png) | ![The t-test contour cuts across the upper bend](results/2022/poisson-points-12-bian.png) | ![Grady weights produce a shortcut across the upper bend](results/2022/poisson-points-12-grady.png) |
+| ![Reference S with 12 anchors](results/2022/anchors-12.png) | ![Weights from Drees et al. preserve both bends](results/2022/poisson-points-12-drees.png) | ![The t-test contour cuts across the upper bend](results/2022/poisson-points-12-bian.png) | ![Grady weights produce a shortcut across the upper bend](results/2022/poisson-points-12-grady.png) |
 
-**With 12 anchors, Poisson weighting achieved a mean Jaccard score of about 0.92**, compared with 0.88 for the t-test and 0.38 for Grady. Jaccard measures how closely the recovered area matches the reference, with 1 indicating a perfect match.
+**With 12 anchors, the method by Drees et al. achieved a mean Jaccard score of about 0.92**, compared with 0.88 for Bian and Jiang’s t-test and 0.38 for Grady. Jaccard measures how closely the recovered area matches the reference, with 1 indicating a perfect match.
 
 <img src="results/2022/poisson-anchors.png" width="600" alt="Mean Jaccard score for six weighting methods as the anchor count decreases from twelve to three">
 
-*2022 experiment · 100 noisy S images per setting · Background and foreground Poisson rates of 1 and 2. The horizontal axis shows the number of anchors, decreasing from left to right. The orange curve shows Poisson weighting. The plot also includes [Bian and Jiang’s Gaussian model](https://doi.org/10.1007/978-3-319-48680-2_61).*
+*2022 experiment · 100 noisy S images per setting · Background and foreground Poisson rates of 1 and 2. The horizontal axis shows the number of anchors, decreasing from left to right. The orange curve shows the Poisson model of Drees et al. The plot also includes [Bian and Jiang’s Gaussian model](https://doi.org/10.1007/978-3-319-48680-2_61).*
 
-The advantage depends on the guidance available. With six anchors the Poisson score was about 0.72. With five it fell to about 0.18, close to the other methods. At that noise level, the missing anchor made it much easier to cut across the S.
+The advantage depends on the guidance available. With six anchors, the same method scored about 0.72. With five it fell to about 0.18, close to the other methods. At that noise level, the missing anchor made it much easier to cut across the S.
 
 ## Try it locally
 
